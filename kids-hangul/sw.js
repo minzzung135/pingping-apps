@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'harin-hangul-v1';
+const CACHE = 'harin-hangul-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
@@ -15,7 +15,9 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', 
    v23: 놀이 난이도 상향 — 풍선 목표 글자 비율을 낮추고(약 30%, 연속 출현 제한), 한글 미로를 6×6(정답 9~13칸)으로,
         짝꿍 뒤집기를 12칸(6쌍)으로 늘렸다. 소리·그림 파일은 그대로.
    v24: 숨은 한글 찾기 카드를 정사각형으로 바꾸고, 6가지 놀이 모두 스크롤 없이 한 화면에 맞췄다(폰·작은 폰·아이패드).
-        소리·그림 파일은 그대로. */
+        소리·그림 파일은 그대로.
+   v25(하린이 판): 티니핑을 시즌2~6 + 시즌7 쥬얼스타 29종까지 134종으로 늘렸다(시즌1 제외).
+        새 친구 그림은 images/teeniepings/pXXX.jpg·s7_XX.webp, 이름 소리가 없으면 TTS 로 읽는다. */
 const MEDIA = [
   /* 놀이 이름 소리 (v14: '한글 미로'·'숨은 한글 찾기'로 다시 녹음, 그림 빈칸은 낱말 소리를 그대로 쓴다) */
   "./audio/mode-blank.mp3?v=1",
