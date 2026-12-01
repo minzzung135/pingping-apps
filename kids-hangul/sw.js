@@ -1,5 +1,5 @@
 /* 티니핑 한글 - 오프라인 실행용 서비스 워커 */
-const CACHE = 'harin-hangul-v2';
+const CACHE = 'harin-hangul-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 /* 낱말·모음·티니핑 이름 소리와 캐릭터 그림까지 미리 받아 둔다
@@ -17,7 +17,9 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', 
    v24: 숨은 한글 찾기 카드를 정사각형으로 바꾸고, 6가지 놀이 모두 스크롤 없이 한 화면에 맞췄다(폰·작은 폰·아이패드).
         소리·그림 파일은 그대로.
    v25(하린이 판): 티니핑을 시즌2~6 + 시즌7 쥬얼스타 29종까지 134종으로 늘렸다(시즌1 제외).
-        새 친구 그림은 images/teeniepings/pXXX.jpg·s7_XX.webp, 이름 소리가 없으면 TTS 로 읽는다. */
+        새 친구 그림은 images/teeniepings/pXXX.jpg·s7_XX.webp, 이름 소리가 없으면 TTS 로 읽는다.
+   v26: 놀이 4종 추가 — 🧩 자음+모음 합치기 · 🚂 낱말 기차 · 🌟 별똥별 한글 잡기 · 🎀 티니핑 이름 맞히기.
+        놀이 이름 소리는 새로 녹음하지 않고 바로 시작하며, 새 놀이 아이콘(images/modes/*.webp)만 받아 둔다. */
 const MEDIA = [
   /* 놀이 이름 소리 (v14: '한글 미로'·'숨은 한글 찾기'로 다시 녹음, 그림 빈칸은 낱말 소리를 그대로 쓴다) */
   "./audio/mode-blank.mp3?v=1",
@@ -36,6 +38,10 @@ const MEDIA = [
   "./images/modes/balloon.webp",
   "./images/modes/memory.webp",
   "./images/modes/trace.webp",
+  "./images/modes/combine.webp",
+  "./images/modes/train.webp",
+  "./images/modes/star.webp",
+  "./images/modes/tpname.webp",
   "./audio/syl-a.mp3?v=6",
   "./audio/syl-eo.mp3?v=6",
   "./audio/syl-eu.mp3?v=6",

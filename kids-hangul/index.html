@@ -1932,6 +1932,208 @@ if ('serviceWorker' in navigator) {
   .mm-back .mm-q,.mm-front{font-size:clamp(18px,6.2vw,26px)}
 }
 </style>
+<style id="v26-ui">
+/* ============ v26: 하린이 새 놀이 4종 ============
+   🧩 자음+모음 합치기 · 🚂 낱말 기차 · 🌟 별똥별 한글 잡기 · 🎀 티니핑 이름 맞히기 */
+
+/* ---------- 홈: 새 놀이 카드 배경 ---------- */
+.mode-grid .mode-card[data-mode="combine"]{background:linear-gradient(168deg,#FFFCFE,#F1EAFF)}
+.mode-grid .mode-card[data-mode="train"]{background:linear-gradient(168deg,#FBFFFD,#E2F7EF)}
+.mode-grid .mode-card[data-mode="star"]{background:linear-gradient(168deg,#FFFEF9,#FFF1D6)}
+.mode-grid .mode-card[data-mode="tpname"]{background:linear-gradient(168deg,#FFFCFE,#FFE6F1)}
+
+/* ---------- 공통 머리말 ---------- */
+.cb-head,.tn-head,.st-head{display:flex;align-items:center;justify-content:center;gap:13px;padding:0 2px 9px;flex:0 0 auto;min-width:0}
+.cb-target,.tn-emoji,.st-target{width:84px;height:84px;flex:0 0 84px;border-radius:26px;display:flex;align-items:center;justify-content:center;
+  font-size:44px;font-weight:900;letter-spacing:-2px;border:4px solid #fff;animation:bob 2.8s ease-in-out infinite}
+.cb-target{color:#8258C6;background:radial-gradient(circle at 40% 26%,#FFFFFF,#F5EEFF 60%,#EADDFF);
+  box-shadow:0 7px 0 rgba(196,168,236,.45),0 11px 20px rgba(200,170,220,.25)}
+.tn-emoji{font-size:46px;letter-spacing:0;color:#2E7A5F;background:radial-gradient(circle at 40% 26%,#FFFFFF,#EFFFF8 60%,#D3F6E7);
+  box-shadow:0 7px 0 rgba(158,226,199,.5),0 11px 20px rgba(180,220,205,.25)}
+.st-target{color:#C08727;background:radial-gradient(circle at 40% 26%,#FFFFFF,#FFF9EA 60%,#FFEDC6);
+  box-shadow:0 7px 0 rgba(243,207,138,.5),0 11px 20px rgba(225,200,150,.25)}
+.cb-headtxt,.tn-headtxt,.st-headtxt{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.cb-label,.tn-label,.st-label{font-size:13px;font-weight:800;color:#8A6E96;line-height:1.35;letter-spacing:-.3px}
+.cb-label b{color:#8258C6}
+.tn-label b{color:#2E8C68}
+.st-label b{color:#C08727}
+.cb-say,.tn-say,.st-say{margin:0;padding:9px 18px;font-size:13.5px}
+.tn-say{background:linear-gradient(160deg,#C9F7E4,#93E6C6);box-shadow:0 7px 0 #7CD3AF,0 12px 22px rgba(120,200,170,.3);color:#226B52}
+.tn-say::after{border-color:rgba(140,220,190,.55)}
+.tn-say:active{box-shadow:0 2px 0 #7CD3AF}
+.st-say{background:linear-gradient(160deg,#FFE6AE,#FFCC72);box-shadow:0 7px 0 #EBB253,0 12px 22px rgba(230,190,110,.3);color:#7A5310}
+.st-say::after{border-color:rgba(240,200,120,.55)}
+.st-say:active{box-shadow:0 2px 0 #EBB253}
+
+/* ---------- 🧩 자음 + 모음 합치기 ---------- */
+.cb-board{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 10px 12px;
+  border-radius:28px;overflow:hidden;
+  background:linear-gradient(170deg,rgba(255,255,255,.75),rgba(251,246,255,.62));border:2.5px dashed #E7DCF3}
+.cb-eq{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;padding:0 0 6px}
+.cb-slot{width:56px;height:56px;flex:0 0 56px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:900;letter-spacing:-1px;color:#C3ADD3;background:rgba(255,255,255,.92);
+  border:3px dashed #E3D3EF;box-shadow:0 4px 0 #F0E4F6;transition:background .2s,color .2s,box-shadow .2s}
+.cb-slot.on{border-style:solid;border-color:#fff;background:linear-gradient(160deg,#FFFFFF,#F3EAFF);color:#6B4F8A;
+  box-shadow:0 5px 0 #E4D7F2;animation:cbDrop .3s ease-out}
+.cb-slot.res{width:68px;height:68px;flex:0 0 68px;font-size:34px;border-radius:22px}
+.cb-slot.res.win{border:3px solid #fff;background:linear-gradient(160deg,#F0FFF8,#C4F7E2);color:#1C8A63;
+  box-shadow:0 5px 0 #A9EACF;animation:cbMerge .55s ease-out}
+.cb-slot.res.no{border:3px solid #fff;background:linear-gradient(160deg,#FFF3F6,#FFDCE7);color:#D4618C;
+  box-shadow:0 5px 0 #F3C9D8;animation:shake .42s}
+.cb-op{font-size:22px;font-weight:900;color:#C6ADD6}
+@keyframes cbMerge{0%{transform:scale(.5) rotate(-9deg)}55%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes cbDrop{0%{transform:translateY(-12px);opacity:.35}100%{transform:none;opacity:1}}
+.cb-rowlbl{font-size:10.5px;font-weight:900;color:#B09ABE;letter-spacing:.3px;margin-left:5px;flex:0 0 auto}
+.cb-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:0 0 auto}
+.cb-key{height:58px;border-radius:19px;border:3px solid #fff;font-size:28px;font-weight:900;letter-spacing:-1px;color:#6B4F76;
+  background:linear-gradient(165deg,#FFFFFF,#FFF4FB);box-shadow:0 5px 0 #EFDDEC,0 8px 14px rgba(190,150,200,.14);
+  transition:transform .1s,box-shadow .14s,background .2s,color .2s}
+.cb-key:active{transform:translateY(4px);box-shadow:0 2px 0 #EFDDEC}
+.cb-key.on{background:linear-gradient(165deg,#FFFFFF,#EEE2FF);color:#7040B8;box-shadow:0 5px 0 #DCC9F7;transform:translateY(-2px)}
+.cb-key.correct{background:linear-gradient(165deg,#EAFFF7,#C4F9E6);color:#1C7A5B;box-shadow:0 5px 0 #79D4B2}
+.cb-key.dim{opacity:.4}
+.cb-key.fixed{border-style:dashed;background:#F7F1FF;color:#8A6E9E;box-shadow:0 5px 0 #EADFF6}
+
+/* ---------- 🚂 낱말 기차 ---------- */
+.tn-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px 10px;
+  border-radius:28px;background:linear-gradient(170deg,rgba(238,255,249,.72),rgba(255,251,253,.6));border:2.5px dashed #D6EFE6}
+.tn-train{display:flex;align-items:flex-end;justify-content:center;gap:7px;flex-wrap:wrap;flex:0 0 auto}
+.tn-loco{font-size:36px;line-height:1;transform:translateY(-8px)}
+.tn-car{position:relative;width:58px;height:56px;border-radius:14px 14px 18px 18px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;font-weight:900;letter-spacing:-1px;color:#C9AED9;background:rgba(255,255,255,.9);
+  border:3px dashed #E3D3EF;box-shadow:0 4px 0 #F0E4F6;transition:transform .18s,background .2s,color .2s}
+.tn-car::before,.tn-car::after{content:'';position:absolute;bottom:-8px;width:10px;height:10px;border-radius:50%;background:#E4D2EE;border:2px solid #fff}
+.tn-car::before{left:8px}
+.tn-car::after{right:8px}
+.tn-car.next{border-style:solid;border-color:#FFAFCE;background:#FFF5FA;animation:tnPulse 1.5s ease-in-out infinite}
+.tn-car.done{border:3px solid #fff;background:linear-gradient(160deg,#FFFFFF,#F2ECFF);color:#6B4F8A;box-shadow:0 4px 0 #E4D7F2;
+  animation:cbMerge .45s ease-out}
+@keyframes tnPulse{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+.tn-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;flex:0 0 auto;min-height:66px}
+.tn-chip{min-width:60px;height:60px;padding:0 12px;border-radius:20px;border:3px solid #fff;font-size:29px;font-weight:900;letter-spacing:-1px;color:#6B4F76;
+  background:linear-gradient(165deg,#FFFFFF,#FFF6FB);box-shadow:0 5px 0 #EFDDEC,0 8px 14px rgba(190,150,200,.14);
+  transition:transform .1s,box-shadow .14s,opacity .2s;animation:tnDrop .28s ease-out}
+.tn-chip:active{transform:translateY(4px);box-shadow:0 2px 0 #EFDDEC}
+.tn-chip.used{opacity:.22;box-shadow:none;transform:scale(.86);pointer-events:none}
+.tn-chip.wrong{animation:shake .42s}
+@keyframes tnDrop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+
+/* ---------- 🌟 별똥별 한글 잡기 ---------- */
+.st-area{position:relative;flex:1;min-height:0;border-radius:28px;overflow:hidden;border:2.5px dashed #DED3F2;
+  background:radial-gradient(circle at 20% 14%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),
+             linear-gradient(180deg,#E9F2FF 0%,#EFE7FF 52%,#FFF0F8 100%)}
+.st-area::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background-image:radial-gradient(2px 2px at 18% 26%,#FFFFFF,transparent),radial-gradient(2px 2px at 72% 18%,#FFF6CE,transparent),
+    radial-gradient(2px 2px at 44% 62%,#FFFFFF,transparent),radial-gradient(3px 3px at 84% 74%,#FFE9B8,transparent),
+    radial-gradient(2px 2px at 30% 82%,#E8DDFF,transparent),radial-gradient(2px 2px at 60% 40%,#FFFFFF,transparent)}
+.st-drop{position:absolute;left:0;top:0;padding:0;border:none;background:none;cursor:pointer;will-change:transform}
+.st-glow{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.st-glow::before{content:'';position:absolute;inset:0;
+  clip-path:polygon(50% 1%,62% 36%,99% 37%,69% 58%,80% 94%,50% 72%,20% 94%,31% 58%,1% 37%,38% 36%);
+  background:radial-gradient(circle at 42% 34%,#FFFDF2 0%,#FFEBAE 40%,#FFC978 72%,#FFAECB 100%);
+  filter:drop-shadow(0 0 9px rgba(255,209,120,.9))}
+.st-glow b{position:relative;z-index:2;font-weight:900;letter-spacing:-1px;color:#7C4C22;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.st-drop.wobble .st-glow{animation:shake .44s}
+.st-glow.pop{animation:stPop .4s ease-out forwards}
+@keyframes stPop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(.1);opacity:0}}
+.st-foot{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;padding:7px 0 0}
+.st-count{font-size:15px;font-weight:900;color:#C39850;letter-spacing:-.3px}
+
+/* ---------- 🎀 티니핑 이름 맞히기 ---------- */
+.tp-card{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;
+  border-radius:28px;overflow:hidden;background:linear-gradient(170deg,rgba(255,255,255,.72),rgba(255,245,251,.6));border:2.5px dashed #F0DCE9}
+.tp-img{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.tp-img .char-img{width:auto;height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(190,140,180,.25))}
+.tp-name{display:flex;gap:7px;justify-content:center;flex:0 0 auto;padding:2px 0 4px}
+.tp-ch{min-width:48px;height:56px;padding:0 6px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:29px;font-weight:900;letter-spacing:-1px;color:#6B4F76;background:linear-gradient(165deg,#FFFFFF,#FBF3FF);
+  border:3px solid #fff;box-shadow:0 4px 0 #EFDDF0}
+.tp-ch.blank{color:#E76FA6;background:#FFF6FB;border:3px dashed #FFA9CC;box-shadow:0 4px 0 #F8D9E8}
+.tp-ch.blank.filled{color:#1C8A63;background:#EFFFF8;border:3px solid #7FDDB6;box-shadow:0 4px 0 #A9EACF;animation:pop .45s}
+.tp-ch.blank.miss{animation:shake .4s}
+.tp-hint{font-size:11px;font-weight:800;color:#B59CBE;flex:0 0 auto}
+.tp-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;flex:0 0 auto;padding:10px 0 0}
+.tp-choice{height:62px;border-radius:20px;border:3px solid #fff;font-size:29px;font-weight:900;letter-spacing:-1px;color:#6B4F76;
+  background:linear-gradient(165deg,#FFFFFF,#FFF5FA);box-shadow:0 5px 0 #EFDDEC,0 8px 14px rgba(190,150,200,.14);
+  transition:transform .1s,box-shadow .14s,background .2s}
+.tp-choice:active{transform:translateY(4px);box-shadow:0 2px 0 #EFDDEC}
+.tp-choice.correct{background:linear-gradient(165deg,#EAFFF7,#C4F9E6);color:#1C7A5B;box-shadow:0 5px 0 #79D4B2}
+.tp-choice.wrong{background:linear-gradient(165deg,#FFF3F6,#FFDCE7);color:#D4618C;animation:shake .42s}
+
+/* ---------- 작은 화면(높이 700 이하) ---------- */
+@media (max-height:700px){
+  .cb-target,.tn-emoji,.st-target{width:70px;height:70px;flex:0 0 70px;font-size:36px;border-radius:22px}
+  .cb-label,.tn-label,.st-label{font-size:12px}
+  .cb-say,.tn-say,.st-say{font-size:12.5px;padding:8px 15px}
+  .cb-slot{width:50px;height:50px;flex:0 0 50px;font-size:25px}
+  .cb-slot.res{width:60px;height:60px;flex:0 0 60px;font-size:30px}
+  .cb-key{height:52px;font-size:25px}
+  .tn-car{width:52px;height:50px;font-size:24px}
+  .tn-chip{min-width:54px;height:54px;font-size:26px}
+  .tp-ch{min-width:44px;height:50px;font-size:26px}
+  .tp-choice{height:56px;font-size:26px}
+}
+
+/* ---------- iPad · 가로 ---------- */
+@media (min-width:820px) and (orientation:landscape){
+  /* 홈: 새 놀이까지 10개 → 5열 2행 */
+  #screen-home .mode-grid{grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto;gap:12px 9px;align-content:center}
+  .mode-grid .mode-card{padding:11px 4px 10px;border-radius:20px;gap:3px}
+  .mode-grid .mode-card .ico.ico-art{width:46px;height:46px;flex:0 0 46px;border-radius:15px;margin-bottom:2px}
+  .mode-grid .mode-card .mtxt b{font-size:12px;letter-spacing:-.6px}
+  .mode-grid .mode-card .mtxt small{display:none}
+
+  /* 🧩 합치기: 왼쪽 목표 / 오른쪽 놀이판 */
+  #screen-combine.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+    grid-template-rows:auto minmax(0,1fr) auto;column-gap:26px;row-gap:6px}
+  #screen-combine .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-combine .cb-head{grid-column:1;grid-row:2;flex-direction:column;gap:16px;align-self:center;padding:0}
+  #screen-combine .cb-board{grid-column:2;grid-row:2/4}
+  #screen-combine #cbFeedback{grid-column:1;grid-row:3;align-self:start;height:auto;min-height:54px;padding-top:0}
+  #screen-combine .cb-headtxt{align-items:center}
+  #screen-combine .cb-label{font-size:16.5px;text-align:center}
+  .cb-target{width:132px;height:132px;flex:0 0 132px;font-size:70px;border-radius:34px}
+  .cb-key{height:70px;font-size:32px}
+  .cb-slot{width:62px;height:62px;flex:0 0 62px;font-size:31px}
+  .cb-slot.res{width:78px;height:78px;flex:0 0 78px;font-size:40px}
+
+  /* 🚂 낱말 기차: 왼쪽 그림 / 오른쪽 기차 */
+  #screen-train.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+    grid-template-rows:auto minmax(0,1fr) auto;column-gap:26px;row-gap:6px}
+  #screen-train .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-train .tn-head{grid-column:1;grid-row:2;flex-direction:column;gap:16px;align-self:center;padding:0}
+  #screen-train .tn-stage{grid-column:2;grid-row:2/4}
+  #screen-train #tnFeedback{grid-column:1;grid-row:3;align-self:start;height:auto;min-height:54px;padding-top:0}
+  #screen-train .tn-headtxt{align-items:center}
+  #screen-train .tn-label{font-size:16.5px;text-align:center}
+  .tn-emoji{width:132px;height:132px;flex:0 0 132px;font-size:76px;border-radius:34px}
+  .tn-car{width:70px;height:66px;font-size:32px}
+  .tn-chip{min-width:70px;height:70px;font-size:34px}
+  .tn-loco{font-size:44px}
+
+  /* 🌟 별똥별: 왼쪽 판 / 오른쪽 목표 */
+  #screen-star.active{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:26px;row-gap:6px}
+  #screen-star .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-star .st-area{grid-column:1;grid-row:2/5;height:100%}
+  #screen-star .st-head{grid-column:2;grid-row:2;flex-direction:column;gap:16px;align-self:center;padding:0}
+  #screen-star .st-foot{grid-column:2;grid-row:3;align-self:start;padding-top:0}
+  #screen-star #stFeedback{grid-column:2;grid-row:4;align-self:start;height:auto;min-height:48px;padding-top:0}
+  #screen-star .st-headtxt{align-items:center}
+  #screen-star .st-label{font-size:16.5px;text-align:center}
+  .st-target{width:132px;height:132px;flex:0 0 132px;font-size:70px;border-radius:34px}
+
+  /* 🎀 티니핑 이름: 왼쪽 그림 / 오른쪽 이름·보기 */
+  #screen-tpname.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;column-gap:26px;row-gap:6px}
+  #screen-tpname .prog-wrap{grid-column:1/-1;grid-row:1}
+  #screen-tpname .tp-card{grid-column:1;grid-row:2/4;padding:10px}
+  #screen-tpname .tp-choices{grid-column:2;grid-row:2;align-self:end;padding:0 0 10px}
+  #screen-tpname #tpFeedback{grid-column:2;grid-row:3;align-self:start;height:auto;min-height:54px;padding-top:0}
+  .tp-ch{min-width:56px;height:64px;font-size:34px}
+  .tp-choice{height:74px;font-size:36px}
+}
+</style>
 
 <script>
 /* ============ v21: 아이 이름 ============
@@ -2073,9 +2275,19 @@ if ('serviceWorker' in navigator) {
         <div class="mtxt"><b>그림 빈칸</b><small>그림 보고 글자 골라요</small></div>
         <div class="check">✓</div>
       </button>
+      <button class="mode-card" data-mode="combine">
+        <div class="ico ico-art"><img class="art" src="images/modes/combine.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
+        <div class="mtxt"><b>자음+모음</b><small>블록을 합쳐 글자로</small></div>
+        <div class="check">✓</div>
+      </button>
       <button class="mode-card" data-mode="maze">
         <div class="ico ico-art"><img class="art" src="images/modes/maze.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>한글 미로</b><small>같은 글자만 밟아요</small></div>
+        <div class="check">✓</div>
+      </button>
+      <button class="mode-card" data-mode="train">
+        <div class="ico ico-art"><img class="art" src="images/modes/train.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
+        <div class="mtxt"><b>낱말 기차</b><small>차례대로 실어요</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="find">
@@ -2083,9 +2295,19 @@ if ('serviceWorker' in navigator) {
         <div class="mtxt"><b>숨은 한글 찾기</b><small>스티커 판에서 콕콕</small></div>
         <div class="check">✓</div>
       </button>
+      <button class="mode-card" data-mode="star">
+        <div class="ico ico-art"><img class="art" src="images/modes/star.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
+        <div class="mtxt"><b>별똥별 잡기</b><small>반짝 별을 콕!</small></div>
+        <div class="check">✓</div>
+      </button>
       <button class="mode-card" data-mode="balloon">
         <div class="ico ico-art"><img class="art" src="images/modes/balloon.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
         <div class="mtxt"><b>풍선 톡톡</b><small>같은 풍선만 톡톡</small></div>
+        <div class="check">✓</div>
+      </button>
+      <button class="mode-card" data-mode="tpname">
+        <div class="ico ico-art"><img class="art" src="images/modes/tpname.webp" alt="" width="192" height="192" decoding="async" draggable="false"></div>
+        <div class="mtxt"><b>티니핑 이름</b><small>빠진 글자 찾기</small></div>
         <div class="check">✓</div>
       </button>
       <button class="mode-card" data-mode="memory">
@@ -2109,7 +2331,7 @@ if ('serviceWorker' in navigator) {
     </div>
 
     </div>
-    <div class="ver-tag" data-ver="v25">v25</div>
+    <div class="ver-tag" data-ver="v26">v26</div>
   </section>
 
   <!-- ================= v16: 한글 표 (가나다라~히 140글자) ================= -->
@@ -2220,6 +2442,88 @@ if ('serviceWorker' in navigator) {
       <button class="tr-done" id="btnTraceDone" type="button">다 썼어요! ✨</button>
     </div>
     <div class="feedback" id="trFeedback"></div>
+  </section>
+
+  <!-- ================= v26: 🧩 자음 + 모음 합치기 ================= -->
+  <section class="screen" id="screen-combine">
+    <div class="prog-wrap">
+      <div class="bar"><i id="cbProgFill"></i></div>
+      <span id="cbProgText">1 / 5</span>
+    </div>
+    <div class="cb-head">
+      <div class="cb-target" id="cbTarget" aria-hidden="true">가</div>
+      <div class="cb-headtxt">
+        <div class="cb-label" id="cbLabel"></div>
+        <button class="speak-btn cb-say" id="btnCombineSay">🔊 소리 듣기</button>
+      </div>
+    </div>
+    <div class="cb-board">
+      <div class="cb-eq" id="cbEq">
+        <span class="cb-slot" id="cbSlotC">?</span>
+        <span class="cb-op" aria-hidden="true">+</span>
+        <span class="cb-slot" id="cbSlotV">?</span>
+        <span class="cb-op" aria-hidden="true">=</span>
+        <span class="cb-slot res" id="cbSlotR">?</span>
+      </div>
+      <div class="cb-rowlbl" id="cbConsLbl">자음</div>
+      <div class="cb-row" id="cbCons"></div>
+      <div class="cb-rowlbl" id="cbVowLbl">모음</div>
+      <div class="cb-row" id="cbVows"></div>
+    </div>
+    <div class="feedback" id="cbFeedback"></div>
+  </section>
+
+  <!-- ================= v26: 🚂 낱말 기차 ================= -->
+  <section class="screen" id="screen-train">
+    <div class="prog-wrap">
+      <div class="bar"><i id="tnProgFill"></i></div>
+      <span id="tnProgText">1 / 5</span>
+    </div>
+    <div class="tn-head">
+      <div class="tn-emoji" id="tnEmoji" aria-hidden="true">🍎</div>
+      <div class="tn-headtxt">
+        <div class="tn-label" id="tnLabel"></div>
+        <button class="speak-btn tn-say" id="btnTrainSay">🔊 낱말 듣기</button>
+      </div>
+    </div>
+    <div class="tn-stage">
+      <div class="tn-train" id="tnTrain"></div>
+      <div class="tn-tray" id="tnTray"></div>
+    </div>
+    <div class="feedback" id="tnFeedback"></div>
+  </section>
+
+  <!-- ================= v26: 🌟 별똥별 한글 잡기 ================= -->
+  <section class="screen" id="screen-star">
+    <div class="prog-wrap">
+      <div class="bar"><i id="stProgFill"></i></div>
+      <span id="stProgText">1 / 4</span>
+    </div>
+    <div class="st-head">
+      <div class="st-target" id="stTarget" aria-hidden="true">가</div>
+      <div class="st-headtxt">
+        <div class="st-label" id="stLabel"></div>
+        <button class="speak-btn st-say" id="btnStarSay">🔊 소리 듣기</button>
+      </div>
+    </div>
+    <div class="st-area" id="stArea"></div>
+    <div class="st-foot"><span aria-hidden="true">🌟</span><span class="st-count" id="stCount">0 / 5</span></div>
+    <div class="feedback" id="stFeedback"></div>
+  </section>
+
+  <!-- ================= v26: 🎀 티니핑 이름 맞히기 ================= -->
+  <section class="screen" id="screen-tpname">
+    <div class="prog-wrap">
+      <div class="bar"><i id="tpProgFill"></i></div>
+      <span id="tpProgText">1 / 5</span>
+    </div>
+    <div class="tp-card">
+      <div class="tp-img" id="tpImg"></div>
+      <div class="tp-name" id="tpName"></div>
+      <div class="tp-hint" id="tpHint">이름에서 빠진 글자를 찾아요</div>
+    </div>
+    <div class="tp-choices" id="tpChoices"></div>
+    <div class="feedback" id="tpFeedback"></div>
   </section>
 
   <!-- ================= DEX ================= -->
@@ -3388,9 +3692,12 @@ function hearts(el, count){
 const screens = { home:'#screen-home', quiz:'#screen-quiz', maze:'#screen-maze',
   find:'#screen-find',
   balloon:'#screen-balloon', memory:'#screen-memory', trace:'#screen-trace',
+  combine:'#screen-combine', train:'#screen-train', star:'#screen-star', tpname:'#screen-tpname',
   dex:'#screen-dex', chart:'#screen-chart', result:'#screen-result' };
 const SCREEN_TITLE = { quiz:'한글 놀이', maze:'한글 미로', find:'숨은 한글 찾기',
-  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기', dex:'', chart:'한글 표', result:'놀이 결과' };
+  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기',
+  combine:'자음+모음 합치기', train:'낱말 기차', star:'별똥별 한글 잡기', tpname:'티니핑 이름 맞히기',
+  dex:'', chart:'한글 표', result:'놀이 결과' };
 let currentScreen = 'home';
 let roundToken = 0;                 /* 화면을 떠나면 예전 예약(타이머·소리)을 무효로 만든다 */
 function tokAlive(t){ return t === roundToken; }
@@ -3602,7 +3909,8 @@ const state = {
 };
 
 const MODE_NAMES = { blank:'그림 빈칸 채우기', maze:'한글 미로', find:'숨은 한글 찾기',
-  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기' };
+  balloon:'풍선 톡톡', memory:'짝꿍 뒤집기', trace:'따라 쓰기',
+  combine:'자음+모음 합치기', train:'낱말 기차', star:'별똥별 한글 잡기', tpname:'티니핑 이름 맞히기' };
 const TYPE_LABEL = {
   'blank'      : '🖼️ 그림을 보고 <b>빈칸</b>에 들어갈 글자를 찾아봐요',
   'sound-vowel': '🔊 소리를 듣고 <b>한글</b>을 찾아봐요',
@@ -3717,6 +4025,10 @@ function startGame(){
   if(state.mode === 'balloon'){ startBalloon(); return; }
   if(state.mode === 'memory'){ startMemory(); return; }
   if(state.mode === 'trace'){ startTrace(); return; }
+  if(state.mode === 'combine'){ startCombine(); return; }
+  if(state.mode === 'train'){ startTrain(); return; }
+  if(state.mode === 'star'){ startStar(); return; }
+  if(state.mode === 'tpname'){ startTpName(); return; }
   state.kind = 'quiz';
   state.questions = buildQuestions(state.mode, state.len);
   state.idx = 0;
@@ -3740,7 +4052,11 @@ const ROUNDS = {
   find:    { total:function(){ return find.list.length; },    idx:function(){ return find.idx; },    render:function(){ renderFind(); } },
   balloon: { total:function(){ return balloon.list.length; }, idx:function(){ return balloon.idx; }, render:function(){ renderBalloon(); } },
   memory:  { total:function(){ return memory.list.length; },  idx:function(){ return memory.idx; },  render:function(){ renderMemory(); } },
-  trace:   { total:function(){ return trace.list.length; },   idx:function(){ return trace.idx; },   render:function(){ renderTrace(); } }
+  trace:   { total:function(){ return trace.list.length; },   idx:function(){ return trace.idx; },   render:function(){ renderTrace(); } },
+  combine: { total:function(){ return combine.list.length; }, idx:function(){ return combine.idx; }, render:function(){ renderCombine(); } },
+  train:   { total:function(){ return train.list.length; },   idx:function(){ return train.idx; },   render:function(){ renderTrain(); } },
+  star:    { total:function(){ return star.list.length; },    idx:function(){ return star.idx; },    render:function(){ renderStar(); } },
+  tpname:  { total:function(){ return tpn.list.length; },     idx:function(){ return tpn.idx; },     render:function(){ renderTpName(); } }
 };
 function roundsTotal(){ const r = ROUNDS[state.kind]; return r ? r.total() : state.questions.length; }
 function roundsDone(){ const r = ROUNDS[state.kind]; return r ? r.idx() : state.idx; }
@@ -5179,6 +5495,713 @@ function traceSuccess(){
   }, 1150);
 }
 
+/* =========================================================
+   8-u. v26: 🧩 자음 + 모음 합치기
+   목표 글자를 듣고, 자음 블록과 모음 블록을 골라 합친다.
+   1단계는 ㅇ + 모음(아·야·어…), 2~3단계는 기본 자음 14자 × 기본 모음 10자,
+   4단계는 쌍자음(ㄲ ㄸ ㅃ ㅆ ㅉ)까지 쓴다.
+   ========================================================= */
+const CB_ROUNDS = 5;
+const CB_SSANG = ['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ'];
+const CB_SSANG_IDX = [1, 4, 8, 10, 13];
+const CB_VOWEL_FRIEND = { 'ㅏ':'ㅑ','ㅑ':'ㅏ','ㅓ':'ㅕ','ㅕ':'ㅓ','ㅗ':'ㅛ','ㅛ':'ㅗ','ㅜ':'ㅠ','ㅠ':'ㅜ','ㅡ':'ㅣ','ㅣ':'ㅡ' };
+const CB_CONS_FRIEND  = { 'ㄱ':'ㄲ','ㄲ':'ㄱ','ㄷ':'ㄸ','ㄸ':'ㄷ','ㅂ':'ㅃ','ㅃ':'ㅂ','ㅅ':'ㅆ','ㅆ':'ㅅ','ㅈ':'ㅉ','ㅉ':'ㅈ' };
+const combine = { list:[], idx:0, cur:null, c:null, v:null };
+
+/* 소리 한 글자 — mp3 가 없으면 TTS 로 읽어 준다 */
+function saySyl(syl, rate){
+  if(!syl) return false;
+  return playClip(syl, { fallback:syl, tts:syl, rate:rate || 0.9, pitch:1.1 });
+}
+/* 안내 문구를 잠깐 보였다 사라지게 */
+function flashFb(sel){
+  const fb = $(sel);
+  if(!fb) return;
+  fb.classList.remove('show');
+  void fb.offsetWidth;
+  fb.classList.add('show');
+}
+
+function cbConsPool(){
+  if(level.cur === 1) return [{ ch:'ㅇ', idx:11 }];          /* 1단계는 ㅇ 고정 */
+  const out = HAN_C.map(function(ch, i){ return { ch:ch, idx:HAN_C_IDX[i] }; });
+  if(level.cur >= 4) CB_SSANG.forEach(function(ch, i){ out.push({ ch:ch, idx:CB_SSANG_IDX[i] }); });
+  return out;
+}
+function cbVowIdx(ch){ return HAN_V_IDX[HAN_V.indexOf(ch)]; }
+
+/* 지금 단계에 있는 글자 중에서 자음+모음이 맞는 짝을 고른다 */
+function cbCandidates(){
+  const cs = cbConsPool(), out = [];
+  cs.forEach(function(c){
+    HAN_V.forEach(function(v){                    /* HAN_V 의 i 와 HAN_V_IDX[i] 가 짝 */
+      const vi = HAN_V.indexOf(v);
+      const syl = sylAt(c.idx, HAN_V_IDX[vi]);
+      if(lvHas(syl)) out.push({ c:c, v:v, syl:syl });
+    });
+  });
+  return out;
+}
+
+function cbBuildRounds(){
+  const cands = cbCandidates(), picked = [], used = {};
+  let guard = 0;
+  while(picked.length < CB_ROUNDS && guard++ < 600){
+    const x = pick(cands);
+    if(!x || used[x.syl]) continue;
+    used[x.syl] = 1;
+    picked.push({ c:x.c, v:x.v, syl:x.syl, tries:0, done:false });
+  }
+  return picked;
+}
+
+/* 보기 4개 — 헷갈리는 짝(ㄱ/ㄲ, ㅏ/ㅑ)을 한 번씩 섞어 준다 */
+function cbOptions(r){
+  const consAll = cbConsPool().filter(function(x){ return x.ch !== r.c.ch; });
+  const cons = [r.c];
+  const cf = CB_CONS_FRIEND[r.c.ch];
+  if(cf && level.cur >= 4){
+    const f = consAll.filter(function(x){ return x.ch === cf; })[0];
+    if(f) cons.push(f);
+  }
+  shuffle(consAll).forEach(function(x){
+    if(cons.length < 4 && !cons.some(function(y){ return y.ch === x.ch; })) cons.push(x);
+  });
+  const vowAll = HAN_V.filter(function(v){ return v !== r.v; });
+  const vows = [r.v];
+  const vf = CB_VOWEL_FRIEND[r.v];
+  if(vf && vowAll.indexOf(vf) >= 0 && Math.random() < 0.7) vows.push(vf);
+  shuffle(vowAll).forEach(function(v){ if(vows.length < 4 && vows.indexOf(v) < 0) vows.push(v); });
+  return { cons:shuffle(cons), vows:shuffle(vows) };
+}
+
+function startCombine(){
+  combine.list = cbBuildRounds();
+  combine.idx = 0;
+  combine.cur = null;
+  combine.c = null;
+  combine.v = null;
+  state.kind = 'combine';
+  state.answered = false;
+  state.locked = false;
+  state.firstTry = 0;
+  state.tries = 0;
+  state.newCards = [];
+  store.plays = (store.plays || 0) + 1;
+  saveStore();
+  showScreen('combine');
+  renderCombine();
+}
+
+function renderCombine(){
+  const r = combine.list[combine.idx];
+  if(!r){ showResult(); return; }
+  combine.cur = r;
+  combine.c = null;
+  combine.v = null;
+  r.tries = 0;
+  r.done = false;
+  state.locked = false;
+  const lv1 = (level.cur === 1);
+  paintProg('cbProgFill', 'cbProgText', combine.idx, combine.list.length);
+  $('#cbTarget').textContent = r.syl;
+  $('#cbLabel').innerHTML = lv1
+    ? '‘<b>' + r.syl + '</b>’ 은 <b>ㅇ</b> + 어떤 모음일까요?'
+    : '‘<b>' + r.syl + '</b>’ 은 자음 + 모음으로 만들어요';
+  $('#cbConsLbl').style.display = lv1 ? 'none' : '';
+  $('#cbCons').style.display = lv1 ? 'none' : '';
+  const opts = cbOptions(r);
+  $('#cbCons').innerHTML = lv1 ? '' : opts.cons.map(function(x){
+    return '<button class="cb-key" type="button" data-c="' + x.ch + '">' + x.ch + '</button>';
+  }).join('');
+  $('#cbVows').innerHTML = opts.vows.map(function(v){
+    return '<button class="cb-key" type="button" data-v="' + v + '">' + v + '</button>';
+  }).join('');
+  const sc = $('#cbSlotC'), sv = $('#cbSlotV'), sr = $('#cbSlotR');
+  sc.className = 'cb-slot' + (lv1 ? ' on' : '');
+  sc.textContent = lv1 ? 'ㅇ' : '?';
+  sv.className = 'cb-slot';
+  sv.textContent = '?';
+  sr.className = 'cb-slot res';
+  sr.textContent = '?';
+  const fb = $('#cbFeedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+  if(lv1) combine.c = { ch:'ㅇ', idx:11 };
+  const tok = roundToken;
+  whenVoiceIdle(function(){
+    if(tokAlive(tok) && currentScreen === 'combine') saySyl(r.syl, 0.88);
+  }, 340);
+}
+
+function cbTapCons(btn){
+  const r = combine.cur;
+  if(!r || r.done || state.locked) return;
+  const ch = btn.getAttribute('data-c');
+  if(!ch) return;
+  sfx.tap();
+  combine.c = cbConsPool().filter(function(x){ return x.ch === ch; })[0] || { ch:ch, idx:HAN_C_IDX[HAN_C.indexOf(ch)] };
+  Array.prototype.forEach.call($('#cbCons').querySelectorAll('.cb-key'), function(b){
+    b.classList.toggle('on', b === btn);
+  });
+  const sc = $('#cbSlotC');
+  sc.textContent = ch;
+  sc.classList.add('on');
+  cbCheck();
+}
+
+function cbTapVow(btn){
+  const r = combine.cur;
+  if(!r || r.done || state.locked) return;
+  const ch = btn.getAttribute('data-v');
+  if(!ch) return;
+  sfx.tap();
+  Array.prototype.forEach.call($('#cbVows').querySelectorAll('.cb-key'), function(b){
+    b.classList.toggle('on', b === btn);
+  });
+  const sv = $('#cbSlotV');
+  sv.textContent = ch;
+  sv.classList.add('on');
+  combine.v = ch;
+  cbCheck();
+}
+
+function cbCheck(){
+  const r = combine.cur;
+  if(!r || r.done || !combine.c || !combine.v) return;
+  const vi = cbVowIdx(combine.v);
+  const sol = (vi >= 0) ? sylAt(combine.c.idx, vi) : '';
+  const fb = $('#cbFeedback');
+  const sr = $('#cbSlotR');
+  if(sol === r.syl){
+    r.done = true;
+    state.locked = true;
+    if(!r.tries) state.firstTry++;
+    sfx.correct();
+    confetti(24);
+    sr.className = 'cb-slot res win';
+    sr.textContent = r.syl;
+    Array.prototype.forEach.call($('#cbCons').querySelectorAll('.cb-key.on'), function(b){ b.classList.add('correct'); });
+    Array.prototype.forEach.call($('#cbVows').querySelectorAll('.cb-key.on'), function(b){ b.classList.add('correct'); });
+    fb.innerHTML = '딩동댕! <b>' + combine.c.ch + ' + ' + combine.v + ' = ' + r.syl + '</b> 🎉';
+    flashFb('#cbFeedback');
+    const tok = roundToken;
+    whenVoiceIdle(function(){
+      if(!tokAlive(tok) || currentScreen !== 'combine') return;
+      saySyl(r.syl, 0.8);
+      whenVoiceIdle(function(){
+        if(!tokAlive(tok) || currentScreen !== 'combine') return;
+        state.locked = false;
+        combine.idx++;
+        showReveal(null);
+      }, 540);
+    }, 260);
+    return;
+  }
+  r.tries++;
+  sfx.wrong();
+  if(navigator.vibrate){ try{ navigator.vibrate(18); }catch(e){} }
+  sr.className = 'cb-slot res no';
+  sr.textContent = sol || '?';
+  fb.innerHTML = '<b>' + combine.c.ch + ' + ' + combine.v + '</b> 는 ‘<b>' + (sol || '?') + '</b>’! 다시 골라 볼까요? 💗';
+  flashFb('#cbFeedback');
+  const tok = roundToken;
+  setTimeout(function(){
+    if(!tokAlive(tok) || currentScreen !== 'combine' || r.done) return;
+    combine.v = null;
+    const sv = $('#cbSlotV');
+    sv.className = 'cb-slot';
+    sv.textContent = '?';
+    sr.className = 'cb-slot res';
+    sr.textContent = '?';
+    Array.prototype.forEach.call($('#cbVows').querySelectorAll('.cb-key'), function(b){ b.classList.remove('on'); });
+  }, 950);
+}
+
+/* =========================================================
+   8-v. v26: 🚂 낱말 기차 — 2~3글자 낱말을 차례로 실어요
+   ========================================================= */
+const TN_ROUNDS = 5;
+const TN_EXTRA = [
+  { emoji:'🍎', word:'사과' }, { emoji:'🍌', word:'바나나' }, { emoji:'🍇', word:'포도' },
+  { emoji:'🍓', word:'딸기' }, { emoji:'🍉', word:'수박' }, { emoji:'🍑', word:'복숭아' },
+  { emoji:'🍊', word:'귤' }, { emoji:'🍋', word:'레몬' }, { emoji:'🍈', word:'멜론' },
+  { emoji:'🥕', word:'당근' }, { emoji:'🥔', word:'감자' }, { emoji:'🌽', word:'옥수수' },
+  { emoji:'🍅', word:'토마토' }, { emoji:'🍄', word:'버섯' }, { emoji:'🥚', word:'달걀' },
+  { emoji:'🍞', word:'빵' }, { emoji:'🍰', word:'케이크' }, { emoji:'🍕', word:'피자' },
+  { emoji:'🍩', word:'도넛' }, { emoji:'🍬', word:'사탕' }, { emoji:'🍜', word:'라면' },
+  { emoji:'🥛', word:'우유' }, { emoji:'🍯', word:'꿀' }, { emoji:'🧃', word:'주스' },
+  { emoji:'🐰', word:'토끼' }, { emoji:'🐶', word:'강아지' }, { emoji:'🐱', word:'고양이' },
+  { emoji:'🦒', word:'기린' }, { emoji:'🐘', word:'코끼리' }, { emoji:'🦁', word:'사자' },
+  { emoji:'🦋', word:'나비' }, { emoji:'🐢', word:'거북이' }, { emoji:'🐿️', word:'다람쥐' },
+  { emoji:'🐻', word:'곰' }, { emoji:'🐷', word:'돼지' }, { emoji:'🐸', word:'개구리' },
+  { emoji:'🐔', word:'닭' }, { emoji:'🐟', word:'물고기' }, { emoji:'🐳', word:'고래' },
+  { emoji:'🚗', word:'자동차' }, { emoji:'🚂', word:'기차' }, { emoji:'✈️', word:'비행기' },
+  { emoji:'🚲', word:'자전거' }, { emoji:'🚌', word:'버스' }, { emoji:'🚑', word:'구급차' },
+  { emoji:'☂️', word:'우산' }, { emoji:'🧢', word:'모자' }, { emoji:'👟', word:'신발' },
+  { emoji:'🧤', word:'장갑' }, { emoji:'🎒', word:'가방' }, { emoji:'⌚', word:'시계' },
+  { emoji:'✏️', word:'연필' }, { emoji:'📚', word:'책' }, { emoji:'🎈', word:'풍선' }
+];
+const TRAIN_WORDS = (function(){
+  const out = [], seen = {};
+  function add(emoji, word){
+    if(!word || !/^[가-힣]{2,3}$/.test(word) || seen[word]) return;
+    seen[word] = 1;
+    out.push({ emoji:emoji, word:word });
+  }
+  Object.keys(PIC_WORDS).forEach(function(k){
+    PIC_WORDS[k].forEach(function(p){ add(p.emoji, p.word); });
+  });
+  TN_EXTRA.forEach(function(p){ add(p.emoji, p.word); });
+  return out;
+})();
+const train = { list:[], idx:0, cur:null };
+
+function tnBuildRounds(){
+  const pool = shuffle(TRAIN_WORDS.slice());
+  const out = [];
+  for(let i = 0; i < pool.length && out.length < TN_ROUNDS; i++){
+    if(out.some(function(x){ return x.word === pool[i].word; })) continue;
+    out.push({ emoji:pool[i].emoji, word:pool[i].word, tries:0, done:false, filled:0, chips:[] });
+  }
+  return out;
+}
+
+function startTrain(){
+  train.list = tnBuildRounds();
+  train.idx = 0;
+  train.cur = null;
+  state.kind = 'train';
+  state.answered = false;
+  state.locked = false;
+  state.firstTry = 0;
+  state.tries = 0;
+  state.newCards = [];
+  store.plays = (store.plays || 0) + 1;
+  saveStore();
+  showScreen('train');
+  renderTrain();
+}
+
+function renderTray(){
+  const r = train.cur;
+  if(!r) return;
+  $('#tnTray').innerHTML = r.chips.map(function(c, i){
+    return '<button class="tn-chip' + (c.used ? ' used' : '') + '" type="button" data-chip="' + i + '">' + c.ch + '</button>';
+  }).join('');
+}
+
+function renderTrain(){
+  const r = train.list[train.idx];
+  if(!r){ showResult(); return; }
+  train.cur = r;
+  r.filled = 0;
+  r.tries = 0;
+  r.done = false;
+  state.locked = false;
+  const chars = r.word.split('');
+  r.chips = shuffle(chars.map(function(ch, i){ return { ch:ch, i:i, used:false }; }));
+  paintProg('tnProgFill', 'tnProgText', train.idx, train.list.length);
+  $('#tnEmoji').textContent = r.emoji;
+  $('#tnLabel').innerHTML = '<b>' + chars.length + '글자</b> 낱말! 기차에 차례로 실어요';
+  $('#tnTrain').innerHTML = '<span class="tn-loco" aria-hidden="true">🚂</span>' + chars.map(function(ch, i){
+    return '<span class="tn-car' + (i === 0 ? ' next' : '') + '" data-i="' + i + '">?</span>';
+  }).join('');
+  renderTray();
+  const fb = $('#tnFeedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+  const tok = roundToken;
+  whenVoiceIdle(function(){
+    if(tokAlive(tok) && currentScreen === 'train') playClip(r.word, { tts:r.word, fallback:r.word, rate:0.82 });
+  }, 460);
+}
+
+function tnTapChip(btn){
+  const r = train.cur;
+  if(!r || r.done || state.locked) return;
+  const i = parseInt(btn.getAttribute('data-chip'), 10);
+  const chip = r.chips[i];
+  if(!chip || chip.used) return;
+  const fb = $('#tnFeedback');
+  const need = r.word.charAt(r.filled);
+  if(chip.ch === need){
+    chip.used = true;
+    btn.classList.add('used');
+    const car = $('#tnTrain').querySelector('.tn-car[data-i="' + r.filled + '"]');
+    if(car){
+      car.textContent = chip.ch;
+      car.classList.remove('next');
+      car.classList.add('done');
+    }
+    r.filled++;
+    const nxt = $('#tnTrain').querySelector('.tn-car[data-i="' + r.filled + '"]');
+    if(nxt) nxt.classList.add('next');
+    sfx.pop(r.filled);
+    saySyl(chip.ch, 0.9);
+    fb.innerHTML = '좋아! <b>' + r.filled + ' / ' + r.word.length + '</b>';
+    flashFb('#tnFeedback');
+    if(r.filled >= r.word.length) tnWin(r);
+    return;
+  }
+  r.tries++;
+  sfx.boing();
+  if(navigator.vibrate){ try{ navigator.vibrate(16); }catch(e){} }
+  btn.classList.remove('wrong');
+  void btn.offsetWidth;
+  btn.classList.add('wrong');
+  setTimeout(function(){ btn.classList.remove('wrong'); }, 470);
+  fb.innerHTML = pick(['음~ 순서가 달라요! 다시 골라 볼까? 💗',
+                       '앞에 올 글자를 먼저 찾아봐요 🌸',
+                       '괜찮아! 하나씩 실어 보자 💫']);
+  flashFb('#tnFeedback');
+}
+
+function tnWin(r){
+  if(!r || r.done) return;
+  r.done = true;
+  state.locked = true;
+  if(!r.tries) state.firstTry++;
+  train.idx++;
+  sfx.correct();
+  confetti(30);
+  const fb = $('#tnFeedback');
+  fb.innerHTML = '칙칙폭폭! <b>' + r.word + '</b> 완성! 🚂';
+  flashFb('#tnFeedback');
+  const tok = roundToken;
+  setTimeout(function(){
+    if(!tokAlive(tok) || currentScreen !== 'train') return;
+    playClip(r.word, { tts:r.word, fallback:r.word, rate:0.82 });
+    whenVoiceIdle(function(){
+      if(!tokAlive(tok) || currentScreen !== 'train') return;
+      state.locked = false;
+      showReveal(null);
+    }, 620);
+  }, 420);
+}
+
+/* =========================================================
+   8-w. v26: 🌟 별똥별 한글 잡기 — 목표 글자 별만 콕
+   (천천히 흐르고, 놓쳐도 아래로 나갔다가 위에서 다시 내려온다)
+   ========================================================= */
+const STAR_ROUNDS = 4, STAR_NEED = 5, STAR_MAX = 4;
+const star = { list:[], idx:0, cur:null, tokens:[], raf:0, last:0, bagSyl:'', bag:[] };
+
+function startStar(){
+  star.list = shuffle(lvItems()).slice(0, STAR_ROUNDS).map(function(v){
+    return { item:v, popped:0, done:false };
+  });
+  star.idx = 0;
+  star.cur = null;
+  star.tokens = [];
+  state.kind = 'star';
+  state.answered = false;
+  state.locked = false;
+  state.firstTry = 0;
+  state.tries = 0;
+  state.newCards = [];
+  store.plays = (store.plays || 0) + 1;
+  saveStore();
+  showScreen('star');
+  renderStar();
+}
+
+function paintStarCount(){
+  const el = $('#stCount');
+  if(el) el.textContent = (star.cur ? star.cur.popped : 0) + ' / ' + STAR_NEED;
+}
+function stopStarLoop(){
+  if(star.raf){ cancelAnimationFrame(star.raf); star.raf = 0; }
+  star.last = 0;
+}
+function starDecoy(syl){
+  if(star.bagSyl !== syl || !star.bag.length){
+    star.bagSyl = syl;
+    star.bag = balloonDecoyBag(syl);        /* 같은 단계 풀에서, 헷갈리는 글자 먼저 */
+  }
+  let out = star.bag.pop();
+  if(!out || out === syl){                  /* 목표 글자가 방해 별로 나오면 안 된다 */
+    const rest = lvPool().filter(function(x){ return x !== syl; });
+    out = rest.length ? pick(rest) : syl;
+  }
+  return out;
+}
+
+function renderStar(){
+  const r = star.list[star.idx];
+  if(!r){ showResult(); return; }
+  stopStarLoop();
+  star.cur = r;
+  r.popped = 0;
+  r.done = false;
+  star.tokens = [];
+  star.bagSyl = '';
+  star.bag = [];
+  state.locked = false;
+  paintProg('stProgFill', 'stProgText', star.idx, star.list.length);
+  $('#stTarget').textContent = r.item.syl;
+  $('#stLabel').innerHTML = '‘<b>' + r.item.syl + '</b>’ 별똥별만 콕 잡아요!';
+  paintStarCount();
+  const fb = $('#stFeedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+  const area = $('#stArea');
+  area.innerHTML = '';
+  for(let i = 0; i < STAR_MAX; i++) spawnStar(r, i * 0.85, i === 0);
+  star.last = 0;
+  star.raf = requestAnimationFrame(starLoop);
+  const tok = ++roundToken;
+  whenVoiceIdle(function(){
+    if(tokAlive(tok) && currentScreen === 'star') saySyl(r.item.syl, 0.9);
+  }, 360);
+}
+
+function spawnStar(r, startOffset, forceTarget){
+  const area = $('#stArea');
+  if(!area || !r || r.done) return null;
+  const fw = area.clientWidth, fh = area.clientHeight;
+  if(!fw || !fh) return null;
+  const isTarget = !!forceTarget;
+  const syl = isTarget ? r.item.syl : starDecoy(r.item.syl);
+  const size = Math.round(Math.max(54, Math.min(78, fw * 0.19)));
+  const x = Math.round(4 + Math.random() * Math.max(0, fw - size - 10));
+  const y = -size * (1.5 + (startOffset || 0));
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'st-drop';
+  el.style.width = size + 'px';
+  el.style.height = size + 'px';
+  el.style.transform = 'translate3d(' + x + 'px,' + y.toFixed(0) + 'px,0)';
+  el.setAttribute('aria-label', syl + ' 별똥별');
+  el.innerHTML = '<span class="st-glow" style="font-size:' + Math.round(size * 0.36) + 'px"><b>' + syl + '</b></span>';
+  area.appendChild(el);
+  const tok = { syl:syl, target:isTarget, el:el, x:x, y:y, size:size,
+                vy: fh / (15 + Math.random() * 7), phase: Math.random() * 6.28, alive:true };
+  el.addEventListener('click', function(){ tapStar(tok); });
+  star.tokens.push(tok);
+  return tok;
+}
+
+function starLoop(ts){
+  const r = star.cur;
+  if(!r || r.done || currentScreen !== 'star'){ star.raf = 0; return; }
+  if(!star.last) star.last = ts;
+  const dt = Math.min(0.06, (ts - star.last) / 1000);
+  star.last = ts;
+  const area = $('#stArea');
+  const fh = area ? area.clientHeight : 0;
+  const fw = area ? area.clientWidth : 0;
+  for(let i = star.tokens.length - 1; i >= 0; i--){
+    const t = star.tokens[i];
+    if(!t.alive){ star.tokens.splice(i, 1); continue; }
+    t.y += t.vy * dt;
+    const sway = Math.sin(ts / 900 + t.phase) * 5;
+    if(t.el) t.el.style.transform = 'translate3d(' + (t.x + sway).toFixed(1) + 'px,' + t.y.toFixed(1) + 'px,0)';
+    if(t.y > fh + 4){                       /* 아래로 다 내려가면 위에서 다시 (놓쳐도 괜찮아요) */
+      t.y = -t.size * 1.4;
+      t.x = Math.round(4 + Math.random() * Math.max(0, fw - t.size - 10));
+      if(!t.target){
+        t.syl = starDecoy(r.item.syl);
+        const b = t.el ? t.el.querySelector('b') : null;
+        if(b) b.textContent = t.syl;
+        if(t.el) t.el.setAttribute('aria-label', t.syl + ' 별똥별');
+      }
+    }
+  }
+  star.raf = requestAnimationFrame(starLoop);
+}
+
+function tapStar(tok){
+  const r = star.cur;
+  if(!r || r.done || state.locked || !tok.alive) return;
+  const fb = $('#stFeedback');
+  if(tok.target){
+    tok.alive = false;
+    const glow = tok.el ? tok.el.querySelector('.st-glow') : null;
+    if(glow) glow.classList.add('pop');
+    sfx.pop(r.popped + 1);
+    confetti(12);
+    hearts(tok.el, 3);
+    r.popped++;
+    paintStarCount();
+    fb.innerHTML = '반짝! <b>' + r.item.syl + '</b> ' + r.popped + ' / ' + STAR_NEED;
+    flashFb('#stFeedback');
+    const ktok = roundToken;
+    setTimeout(function(){
+      if(tok.el && tok.el.parentNode) tok.el.parentNode.removeChild(tok.el);
+      const i = star.tokens.indexOf(tok);
+      if(i >= 0) star.tokens.splice(i, 1);
+    }, 320);
+    setTimeout(function(){
+      if(!tokAlive(ktok) || currentScreen !== 'star' || r.done) return;
+      saySyl(r.item.syl, 0.85);
+    }, 170);
+    if(r.popped >= STAR_NEED){ starWin(r); return; }
+    /* 다음 목표 별은 기다리지 않고 바로 위에서 내려보낸다 */
+    setTimeout(function(){
+      if(!tokAlive(ktok) || currentScreen !== 'star' || r.done) return;
+      if(!star.tokens.some(function(t){ return t.target && t.alive; })) spawnStar(r, 0, true);
+    }, 500);
+    return;
+  }
+  sfx.boing();
+  if(tok.el){
+    tok.el.classList.remove('wobble');
+    void tok.el.offsetWidth;
+    tok.el.classList.add('wobble');
+  }
+  fb.innerHTML = '이건 <b>' + tok.syl + '</b> 별이야! <b>' + r.item.syl + '</b>를 찾아볼까? 💗';
+  flashFb('#stFeedback');
+}
+
+function starWin(r){
+  if(!r || r.done) return;
+  r.done = true;
+  state.locked = true;
+  state.firstTry++;
+  star.idx++;
+  stopStarLoop();
+  star.tokens.forEach(function(t){ if(t.el && t.el.parentNode) t.el.parentNode.removeChild(t.el); });
+  star.tokens = [];
+  sfx.correct();
+  confetti(30);
+  const fb = $('#stFeedback');
+  fb.innerHTML = '짜잔! <b>' + r.item.syl + '</b> 별을 다 잡았어요 🌟';
+  flashFb('#stFeedback');
+  const tok = roundToken;
+  setTimeout(function(){
+    if(!tokAlive(tok)) return;
+    state.locked = false;
+    showReveal(null);
+  }, 1000);
+}
+
+/* =========================================================
+   8-x. v26: 🎀 티니핑 이름 맞히기 — 이름 한 글자만 빈칸
+   ========================================================= */
+const TP_ROUNDS = 5;
+const tpn = { list:[], idx:0, cur:null };
+
+function tpnPool(){
+  const out = [], seen = {};
+  CHARACTERS.forEach(function(c){
+    const n = charSayName(c);                     /* ' (데일리)' 꼬리표는 뗀다 */
+    if(!/^[가-힣]{2,4}$/.test(n) || seen[n]) return;
+    seen[n] = 1;
+    out.push({ c:c, name:n });
+  });
+  return out;
+}
+const TPN_SYLS = (function(){
+  const pool = [];
+  tpnPool().forEach(function(x){
+    for(let i = 0; i < x.name.length - 1; i++){
+      const ch = x.name.charAt(i);
+      if(pool.indexOf(ch) < 0) pool.push(ch);
+    }
+  });
+  return pool;
+})();
+
+function tpnBuildRounds(){
+  const pool = shuffle(tpnPool()).slice(0, TP_ROUNDS);
+  return pool.map(function(x){
+    const n = x.name;
+    const bi = Math.floor(Math.random() * Math.max(1, n.length - 1));   /* 끝 글자(핑)는 비우지 않는다 */
+    const ans = n.charAt(bi);
+    const decoys = shuffle(TPN_SYLS.filter(function(s){ return s !== ans; })).slice(0, 3);
+    let guard = 0;
+    while(decoys.length < 3 && guard++ < 60){
+      const s = pick(lvPool());
+      if(s && s !== ans && decoys.indexOf(s) < 0) decoys.push(s);
+    }
+    return { c:x.c, name:n, bi:bi, ans:ans, options:shuffle([ans].concat(decoys)), tries:0, done:false };
+  });
+}
+
+function startTpName(){
+  tpn.list = tpnBuildRounds();
+  tpn.idx = 0;
+  tpn.cur = null;
+  state.kind = 'tpname';
+  state.answered = false;
+  state.locked = false;
+  state.firstTry = 0;
+  state.tries = 0;
+  state.newCards = [];
+  store.plays = (store.plays || 0) + 1;
+  saveStore();
+  showScreen('tpname');
+  renderTpName();
+}
+
+function renderTpName(){
+  const r = tpn.list[tpn.idx];
+  if(!r){ showResult(); return; }
+  tpn.cur = r;
+  r.tries = 0;
+  r.done = false;
+  state.locked = false;
+  paintProg('tpProgFill', 'tpProgText', tpn.idx, tpn.list.length);
+  $('#tpImg').innerHTML = fairyImg(r.c);
+  $('#tpName').innerHTML = r.name.split('').map(function(ch, i){
+    return (i === r.bi)
+      ? '<span class="tp-ch blank" id="tpBlank" data-i="' + i + '">?</span>'
+      : '<span class="tp-ch">' + ch + '</span>';
+  }).join('');
+  $('#tpChoices').innerHTML = r.options.map(function(s){
+    return '<button class="tp-choice" type="button" data-s="' + s + '">' + s + '</button>';
+  }).join('');
+  const fb = $('#tpFeedback');
+  fb.classList.remove('show');
+  fb.textContent = '';
+}
+
+function tpnTap(btn){
+  const r = tpn.cur;
+  if(!r || r.done || state.locked) return;
+  const s = btn.getAttribute('data-s');
+  if(!s) return;
+  const fb = $('#tpFeedback');
+  if(s === r.ans){
+    r.done = true;
+    state.locked = true;
+    if(!r.tries) state.firstTry++;
+    btn.classList.add('correct');
+    const bl = $('#tpBlank');
+    if(bl){ bl.textContent = s; bl.classList.add('filled'); }
+    sfx.correct();
+    confetti(24);
+    fb.innerHTML = '딩동댕! <b>' + r.name + '</b> 🎀';
+    flashFb('#tpFeedback');
+    const tok = roundToken;
+    setTimeout(function(){
+      if(!tokAlive(tok) || currentScreen !== 'tpname') return;
+      playClip('name-' + r.c.id, { tts:r.name, fallback:r.name, rate:0.9 });
+      whenVoiceIdle(function(){
+        if(!tokAlive(tok) || currentScreen !== 'tpname') return;
+        state.locked = false;
+        tpn.idx++;
+        showReveal(null);
+      }, 640);
+    }, 700);
+    return;
+  }
+  r.tries++;
+  sfx.boing();
+  if(navigator.vibrate){ try{ navigator.vibrate(16); }catch(e){} }
+  btn.classList.remove('wrong');
+  void btn.offsetWidth;
+  btn.classList.add('wrong');
+  setTimeout(function(){ btn.classList.remove('wrong'); }, 480);
+  const bl = $('#tpBlank');
+  if(bl){ bl.classList.remove('miss'); void bl.offsetWidth; bl.classList.add('miss'); }
+  fb.innerHTML = pick(['앗, 그 글자가 아니야! 다시 찾아볼까? 💗',
+                       '괜찮아, 이름을 다시 읽어 보자 🌸',
+                       '음~ 하나만 더 생각해 봐 💫']);
+  flashFb('#tpFeedback');
+}
+
 let modalChar = null, modalMode = 'reveal';
 function openCharCard(c, opt){
   modalChar = c;
@@ -5244,7 +6267,11 @@ function showResult(){
     find:    function(t){ return '숨은 한글을 <b>' + t + '판</b>이나 찾았어요'; },
     balloon: function(t){ return '풍선 <b>' + t + '개</b>를 톡톡 다 터뜨렸어요'; },
     memory:  function(t){ return '짝꿍 <b>' + t + '판</b>을 모두 맞혔어요'; },
-    trace:   function(t){ return '글자를 <b>' + t + '번</b> 반짝반짝 따라 썼어요'; }
+    trace:   function(t){ return '글자를 <b>' + t + '번</b> 반짝반짝 따라 썼어요'; },
+    combine: function(t){ return '글자를 <b>' + t + '개</b> 합쳐서 만들었어요'; },
+    train:   function(t){ return '낱말 기차 <b>' + t + '대</b>를 완성했어요'; },
+    star:    function(t){ return '별똥별 <b>' + t + '판</b>을 반짝반짝 잡았어요'; },
+    tpname:  function(t){ return '티니핑 이름 <b>' + t + '개</b>를 맞혔어요'; }
   };
   if(KIND_LINE[state.kind]){
     $('#resScore').innerHTML = KIND_LINE[state.kind](total);
@@ -5622,6 +6649,56 @@ function bind(){
     b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
   });
 
+  /* v26: 🧩 자음+모음 합치기 */
+  const cbConsBox = $('#cbCons');
+  if(cbConsBox) cbConsBox.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.cb-key') : null;
+    if(b) cbTapCons(b);
+  });
+  const cbVowBox = $('#cbVows');
+  if(cbVowBox) cbVowBox.addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.cb-key') : null;
+    if(b) cbTapVow(b);
+  });
+  if($('#btnCombineSay')) $('#btnCombineSay').addEventListener('click', function(){
+    sfx.tap();
+    const r = combine.cur;
+    if(!r) return;
+    saySyl(r.syl, 0.88);
+    const b = $('#btnCombineSay');
+    b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+  });
+
+  /* v26: 🚂 낱말 기차 */
+  if($('#tnTray')) $('#tnTray').addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tn-chip') : null;
+    if(b) tnTapChip(b);
+  });
+  if($('#btnTrainSay')) $('#btnTrainSay').addEventListener('click', function(){
+    sfx.tap();
+    const r = train.cur;
+    if(!r || r.done) return;
+    playClip(r.word, { tts:r.word, fallback:r.word, rate:0.82 });
+    const b = $('#btnTrainSay');
+    b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+  });
+
+  /* v26: 🌟 별똥별 한글 잡기 */
+  if($('#btnStarSay')) $('#btnStarSay').addEventListener('click', function(){
+    sfx.tap();
+    const r = star.cur;
+    if(!r) return;
+    saySyl(r.item.syl, 0.9);
+    const b = $('#btnStarSay');
+    b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+  });
+
+  /* v26: 🎀 티니핑 이름 맞히기 */
+  if($('#tpChoices')) $('#tpChoices').addEventListener('click', function(e){
+    const b = e.target.closest ? e.target.closest('.tp-choice') : null;
+    if(b) tpnTap(b);
+  });
+
   /* ✏️ 따라 쓰기 — 캔버스에 손가락/애플펜슬로 그리기 */
   const trPad = $('#trPad');
   if(trPad){
@@ -5733,6 +6810,10 @@ window.__harin = {
   balloon: balloon, startBalloon: startBalloon, tapBalloon: tapBalloonToken, balloonDecoyBag: balloonDecoyBag,
   memory: memory, startMemory: startMemory, tapMemory: tapMemoryCard,
   trace: trace, startTrace: startTrace, checkTrace: checkTrace, clearTrace: clearTrace, sizeTracePad: sizeTracePad,
+  combine: combine, startCombine: startCombine, cbTapCons: cbTapCons, cbTapVow: cbTapVow, cbBuildRounds: cbBuildRounds,
+  train: train, startTrain: startTrain, tnTapChip: tnTapChip, TRAIN_WORDS: TRAIN_WORDS,
+  star: star, startStar: startStar, tapStar: tapStar, spawnStar: spawnStar,
+  tpn: tpn, startTpName: startTpName, tpnTap: tpnTap, TPN_SYLS: TPN_SYLS,
   traceSuccess: traceSuccess, HAN_SYLS: HAN_SYLS,
   level: level, LEVELS: LEVELS, LV_POOLS: LV_POOLS, lvSet: lvSet, lvPool: lvPool, lvItems: lvItems,
   lvWords: lvWords, nextLevelWord: nextLevelWord, HAN2_CLIPS: HAN2_CLIPS, clipFile: clipFile,
