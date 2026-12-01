@@ -1966,10 +1966,10 @@ if ('serviceWorker' in navigator) {
 .st-say:active{box-shadow:0 2px 0 #EBB253}
 
 /* ---------- 🧩 자음 + 모음 합치기 ---------- */
-.cb-board{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 10px 12px;
-  border-radius:28px;overflow:hidden;
+.cb-board{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 10px 14px;margin:auto 0;
+  border-radius:28px;overflow:hidden;max-height:100%;
   background:linear-gradient(170deg,rgba(255,255,255,.75),rgba(251,246,255,.62));border:2.5px dashed #E7DCF3}
-.cb-eq{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;padding:0 0 6px}
+.cb-eq{display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 auto;padding:2px 0 10px}
 .cb-slot{width:56px;height:56px;flex:0 0 56px;border-radius:18px;display:flex;align-items:center;justify-content:center;
   font-size:28px;font-weight:900;letter-spacing:-1px;color:#C3ADD3;background:rgba(255,255,255,.92);
   border:3px dashed #E3D3EF;box-shadow:0 4px 0 #F0E4F6;transition:background .2s,color .2s,box-shadow .2s}
@@ -1995,22 +1995,22 @@ if ('serviceWorker' in navigator) {
 .cb-key.fixed{border-style:dashed;background:#F7F1FF;color:#8A6E9E;box-shadow:0 5px 0 #EADFF6}
 
 /* ---------- 🚂 낱말 기차 ---------- */
-.tn-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:12px 10px;
+.tn-stage{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 10px;margin:auto 0;max-height:100%;
   border-radius:28px;background:linear-gradient(170deg,rgba(238,255,249,.72),rgba(255,251,253,.6));border:2.5px dashed #D6EFE6}
 .tn-train{display:flex;align-items:flex-end;justify-content:center;gap:7px;flex-wrap:wrap;flex:0 0 auto}
 .tn-loco{font-size:36px;line-height:1;transform:translateY(-8px)}
-.tn-car{position:relative;width:58px;height:56px;border-radius:14px 14px 18px 18px;display:flex;align-items:center;justify-content:center;
-  font-size:27px;font-weight:900;letter-spacing:-1px;color:#C9AED9;background:rgba(255,255,255,.9);
+.tn-car{position:relative;width:62px;height:58px;border-radius:14px 14px 18px 18px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;font-weight:900;letter-spacing:-1px;color:#C9AED9;background:rgba(255,255,255,.9);
   border:3px dashed #E3D3EF;box-shadow:0 4px 0 #F0E4F6;transition:transform .18s,background .2s,color .2s}
-.tn-car::before,.tn-car::after{content:'';position:absolute;bottom:-8px;width:10px;height:10px;border-radius:50%;background:#E4D2EE;border:2px solid #fff}
+.tn-car::before,.tn-car::after{content:'';position:absolute;bottom:-9px;width:12px;height:12px;border-radius:50%;background:#D9C2E8;border:2px solid #fff}
 .tn-car::before{left:8px}
 .tn-car::after{right:8px}
 .tn-car.next{border-style:solid;border-color:#FFAFCE;background:#FFF5FA;animation:tnPulse 1.5s ease-in-out infinite}
 .tn-car.done{border:3px solid #fff;background:linear-gradient(160deg,#FFFFFF,#F2ECFF);color:#6B4F8A;box-shadow:0 4px 0 #E4D7F2;
   animation:cbMerge .45s ease-out}
 @keyframes tnPulse{0%,100%{transform:none}50%{transform:translateY(-4px)}}
-.tn-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;flex:0 0 auto;min-height:66px}
-.tn-chip{min-width:60px;height:60px;padding:0 12px;border-radius:20px;border:3px solid #fff;font-size:29px;font-weight:900;letter-spacing:-1px;color:#6B4F76;
+.tn-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;flex:0 0 auto;min-height:68px}
+.tn-chip{min-width:64px;height:64px;padding:0 12px;border-radius:20px;border:3px solid #fff;font-size:30px;font-weight:900;letter-spacing:-1px;color:#6B4F76;
   background:linear-gradient(165deg,#FFFFFF,#FFF6FB);box-shadow:0 5px 0 #EFDDEC,0 8px 14px rgba(190,150,200,.14);
   transition:transform .1s,box-shadow .14s,opacity .2s;animation:tnDrop .28s ease-out}
 .tn-chip:active{transform:translateY(4px);box-shadow:0 2px 0 #EFDDEC}
@@ -2046,8 +2046,8 @@ if ('serviceWorker' in navigator) {
   border-radius:26px;background:radial-gradient(circle at 50% 38%,#FFFFFF 0%,#FFFAFD 62%,#F7F0FF 100%)}
 .tp-img .char-img{width:auto;height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(190,140,180,.22))}
 .tp-name{display:flex;gap:7px;justify-content:center;flex:0 0 auto;padding:2px 0 4px}
-.tp-ch{min-width:48px;height:56px;padding:0 6px;border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-size:29px;font-weight:900;letter-spacing:-1px;color:#6B4F76;background:linear-gradient(165deg,#FFFFFF,#FBF3FF);
+.tp-ch{min-width:52px;height:60px;padding:0 6px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:33px;font-weight:900;letter-spacing:-1px;color:#6B4F76;background:linear-gradient(165deg,#FFFFFF,#FBF3FF);
   border:3px solid #fff;box-shadow:0 4px 0 #EFDDF0}
 .tp-ch.blank{color:#E76FA6;background:#FFF6FB;border:3px dashed #FFA9CC;box-shadow:0 4px 0 #F8D9E8}
 .tp-ch.blank.filled{color:#1C8A63;background:#EFFFF8;border:3px solid #7FDDB6;box-shadow:0 4px 0 #A9EACF;animation:pop .45s}
